@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Pirates of the Sea lyric video</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="hero" aria-labelledby="page-title">
+        <p class="eyebrow">Karaoke overlay</p>
+        <h1 id="page-title">Pirates of the Sea lyrics synced word-by-word</h1>
+        <p class="intro">
+          Press <strong>Start video + lyrics</strong> and the caption layer will track the song with
+          animated word highlighting. Use the nudge buttons if the Dailymotion stream starts after ads
+          or buffering.
+        </p>
+      </section>
+
+      <section class="stage" aria-label="Dailymotion video with lyric overlay">
+        <div class="video-frame">
+          <iframe
+            id="pirate-video"
+            src="https://geo.dailymotion.com/player.html?video=x9aovve"
+            title="Dailymotion Video Player"
+            allow="autoplay; fullscreen; picture-in-picture; web-share"
+            allowfullscreen></iframe>
+
+          <div class="caption-scrim" aria-hidden="true"></div>
+          <div class="caption-panel" role="region" aria-live="polite" aria-label="Current lyric line">
+            <div id="countdown" class="countdown">Ready</div>
+            <div id="current-line" class="current-line">Tap start when the song begins.</div>
+            <div id="next-line" class="next-line">Lyrics will highlight one word at a time.</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="controls" aria-label="Lyric synchronization controls">
+        <button id="start-button" type="button" class="primary-button">Start video + lyrics</button>
+        <button id="pause-button" type="button">Pause lyrics</button>
+        <button id="restart-button" type="button">Restart lyrics</button>
+        <button id="back-button" type="button">Lyrics -0.25s</button>
+        <button id="forward-button" type="button">Lyrics +0.25s</button>
+        <label class="offset-control">
+          Fine offset
+          <input id="offset-slider" type="range" min="-6" max="6" step="0.05" value="0" />
+          <output id="offset-output">0.00s</output>
+        </label>
+      </section>
+
+      <section class="transcript" aria-labelledby="transcript-title">
+        <h2 id="transcript-title">Timed lyric map</h2>
+        <p>
+          The overlay stores line-level timestamps and automatically distributes each line across its
+          words so every word receives its own active highlight window.
+        </p>
+        <ol id="transcript-list"></ol>
+      </section>
+    </main>
+
+    <script src="main.js"></script>
+  </body>
+</html>
